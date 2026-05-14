@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="3dc1923d-b84b-4174-9eb8-02f3c456913f" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="11.variable-taskFlow" doc:id="e6eac9b9-881b-4df4-ad3d-93c027d250e8" >
+		<http:listener doc:name="Listener" doc:id="6e55d305-5e33-4f0b-af70-1c32cc5f38db" path="/var" config-ref="HTTP_Listener_config"/>
+		<logger level="INFO" doc:name="Logger" doc:id="bd88b72f-d40b-49d0-a742-79a7cf40d115" message="#[payload]"/>
+		<set-variable value="mulesoft" doc:name="Set Variable" doc:id="bfe3ff8e-2d28-4022-a7f1-b41d4344b572" variableName="name"/>
+		<flow-ref doc:name="variable-taskSub_Flow" doc:id="aedcc14b-1f4d-4f7f-9e67-b9eff5295932" name="variable-taskSub_Flow"/>
+	</flow>
+	<sub-flow name="variable-taskSub_Flow" doc:id="976d7c21-8e62-4fcf-982f-6af2db2c109c" >
+		<logger level="INFO" doc:name="Logger" doc:id="869b2d54-a818-45be-90be-e71c1b0b08a2" message="#[payload]"/>
+		<logger level="INFO" doc:name="Logger" doc:id="7aa9cb96-cbe2-49c7-abd5-70dc13de33de" message="#[vars.name]"/>
+	</sub-flow>
+</mule>
